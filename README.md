@@ -56,3 +56,48 @@ It will connect the current terminal to the main container process
 ```bash
     docker attach <nome|id>
 ```
+
+---
+
+## Volumes
+
+### Docker Storage: Volumes vs Bind Mounts
+
+| Feature              | Volumes (Docker-managed)                            | Bind Mounts (Host-managed)                    |
+|----------------------|------------------------------------------------------|-----------------------------------------------|
+| Location             | Stored under Docker’s path (`/var/lib/docker/volumes`) | Any path on the host filesystem               |
+| Management           | Docker manages creation, naming, and cleanup         | User specifies exact host path                |
+| Data persistence     | Persists even if container is removed (as long as volume exists) | Persists as long as the host path exists      |
+| Sync behavior        | Changes inside container are saved in the volume     | Changes on host are immediately reflected in container and vice-versa |
+| Use case             | Production, when data should outlive containers and stay isolated from host paths | Development, when you need live editing and fast iteration |
+
+### Bind Mount
+
+```bash
+docker run -v [host/path]:[container/path] image
+docker run --mount type=bind,source=[host/path],target=[container/path] image
+```
+
+*OBS*: It needs to be absolute path, use "$(pwd)" to get the current dir path.
+
+### Volumes
+
+```bash
+docker run -v [volume_name]:[container/path] image
+```
+
+*OBS*: If it doesn't exist, docker will create a volume with the specified name.
+
+### Inspect volumes
+
+```bash
+docker volume ls                // List volumes
+docker volume inspect <name>    // Inspect
+```
+
+### Remove Volumes
+
+```bash
+docker volume rm <name>          // Remove specified
+docker volume prune              // Remove all unused
+```
