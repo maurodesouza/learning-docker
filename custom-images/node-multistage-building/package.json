@@ -1,0 +1,13 @@
+{
+  "name": "custom-images",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "node index.js"
+  },
+  "dependencies": {
+    "fastify": "^5.5.0"
+  }
+}
