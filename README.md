@@ -131,8 +131,6 @@ Each instruction in a Dockerfile creates a separate image layer. Docker caches t
 | `ONBUILD <instruction>`          | Sets instructions to be executed **when another image inherits from this image**. | Optional  | Often used in base images to prepare for child images.                   | Cannot be overridden at runtime; only affects child builds.                    |
 | `STOPSIGNAL signal`              | Defines which signal the container should receive to stop gracefully.             | Optional  | Useful for applications that need proper shutdown handling.              | Can be overridden at runtime with `docker run --stop-signal SIGNAL`.           |
 
-Claro. Aqui está uma versão mais simples e direta, adequada para um handbook:
-
 ---
 
 ### Network
