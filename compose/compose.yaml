@@ -1,0 +1,17 @@
+services:
+    node-app:
+        build:
+            context: ./node-app
+            dockerfile: Dockerfile
+        env_file:
+            - ./node-app/.env
+        ports:
+            - "10080:5080"
+    go-app:
+        build:
+            context: ./go-app
+            dockerfile: Dockerfile
+        env_file:
+            - ./go-app/.env
+        ports:
+            - "10090:5090"

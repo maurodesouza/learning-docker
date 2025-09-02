@@ -133,7 +133,7 @@ Each instruction in a Dockerfile creates a separate image layer. Docker caches t
 
 ---
 
-### Network
+## Network
 
 Docker containers run in isolated networks, but they can communicate with each other if they are on the same network.
 
@@ -143,4 +143,71 @@ Docker containers run in isolated networks, but they can communicate with each o
 * Port mapping (`-p` or `ports:` in Compose) is only needed to access a container from outside the network.
 * Using a user-defined network in Docker Compose makes communication between containers easier and predictable.
 
+## Docker Compose
 
+Docker Compose is a tool for **orchestrating multiple containers** easily, mainly used in development and testing. It uses a YAML file (`docker-compose.yml`) to define **services**, **networks**, **volumes**, and **environment configurations**.
+
+### Basic `docker-compose.yml` structure
+
+```yaml
+version: '3.8'
+
+services:
+  app:
+    image: my-registry/app:1.0.0
+    ports:
+      - "8080:80"
+    environment:
+      - DATABASE_URL=${DATABASE_URL} # Reads from .env in the same folder as docker-compose.yml
+    volumes:
+      - app-data:/app/data
+    networks:
+      - app-network
+
+    app:
+        build:
+            context: ./folder
+            dockerfile: Dockerfile
+        ports:
+        - "8080:80"
+        env_file:
+            - ./go-app/.env
+
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=mydb
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+volumes:
+  app-data:
+  db-data:
+
+networks:
+  app-network:
+```
+
+### Basic Commands
+
+```bash
+docker-compose up -d                  # Starts all services in the background
+docker-compose down                   # Stops and removes all containers, networks, and volumes
+docker-compose ps                     # Lists running containers
+docker-compose logs -f                # Streams logs in real-time
+docker-compose exec <service> <cmd>   # Runs a command inside a running container
+docker-compose restart <service>      # Restarts a specific service
+docker-compose pull <service>         # Updates the service image
+```
+
+### Best Practices
+
+* **Environment variables**: Use a `.env` file to avoid exposing secrets directly in the YAML.
+* **Volumes**: Separate persistent data (e.g., `db-data`) from temporary files.
+* **Networks**: Prefer custom networks (`app-network`) for predictable inter-container communication.
+* **Image updates**: Always run `docker-compose pull` followed by `docker-compose up -d` to apply the latest image version.
+* **Logs**: Use `docker-compose logs -f` to monitor multiple services in real-time.
