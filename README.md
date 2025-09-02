@@ -108,6 +108,10 @@ A Dockerfile is a text file that contains a set of instructions to build a Docke
 
 <br />
 
+Each instruction in a Dockerfile creates a separate image layer. Docker caches these layers to speed up subsequent builds. If any instruction changes, all layers below it in the Dockerfile are invalidated and will be rebuilt. This is why the order of instructions affects build performance.
+
+<br />
+
 | Layer / Instruction                      | Purpose                                                                                              | Required?                               | Notes                                                                                                                     | Override / Runtime Options                                                                                 |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `FROM image[:tag]`                       | Sets the base image for the Docker image.                                                            | Required                                | Without a base image, you would need to build everything from scratch (`scratch`). Can use `ARG` to parameterize the tag. | Cannot be overridden at runtime; only at build time using `ARG` or changing the Dockerfile.                |
@@ -126,4 +130,6 @@ A Dockerfile is a text file that contains a set of instructions to build a Docke
 | `HEALTHCHECK CMD ["command"]`            | Periodically checks if the application inside the container is healthy.                              | Optional                                | Useful for monitoring and orchestration tools.                                                                            | Can be overridden at build time with `--health-cmd="..."` or at runtime with `--no-healthcheck`.           |
 | `ONBUILD <instruction>`          | Sets instructions to be executed **when another image inherits from this image**. | Optional  | Often used in base images to prepare for child images.                   | Cannot be overridden at runtime; only affects child builds.                    |
 | `STOPSIGNAL signal`              | Defines which signal the container should receive to stop gracefully.             | Optional  | Useful for applications that need proper shutdown handling.              | Can be overridden at runtime with `docker run --stop-signal SIGNAL`.           |
+
+
 
