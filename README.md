@@ -131,5 +131,18 @@ Each instruction in a Dockerfile creates a separate image layer. Docker caches t
 | `ONBUILD <instruction>`          | Sets instructions to be executed **when another image inherits from this image**. | Optional  | Often used in base images to prepare for child images.                   | Cannot be overridden at runtime; only affects child builds.                    |
 | `STOPSIGNAL signal`              | Defines which signal the container should receive to stop gracefully.             | Optional  | Useful for applications that need proper shutdown handling.              | Can be overridden at runtime with `docker run --stop-signal SIGNAL`.           |
 
+Claro. Aqui está uma versão mais simples e direta, adequada para um handbook:
+
+---
+
+### Network
+
+Docker containers run in isolated networks, but they can communicate with each other if they are on the same network.
+
+* Each container gets its own IP address inside the network.
+* Containers on the same network can reach each other using the **container or service name** as the hostname.
+* `localhost` inside a container refers only to that container, not to other containers or the host.
+* Port mapping (`-p` or `ports:` in Compose) is only needed to access a container from outside the network.
+* Using a user-defined network in Docker Compose makes communication between containers easier and predictable.
 
 
