@@ -1,0 +1,9 @@
+services:
+  server:
+    image: cosmtrek/air:v1.62.0
+    working_dir: /app
+    ports:
+      - 8080:8080
+    volumes:
+      - .:/app/
+      - ./go.mod/:/app/go.mod
